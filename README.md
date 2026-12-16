@@ -7,6 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
 ![API](https://img.shields.io/badge/API-compatible%20con%20OpenAI-412991?logo=openai&logoColor=white)
 ![Local](https://img.shields.io/badge/escucha-127.0.0.1-8B5CF6)
+![Licencia](https://img.shields.io/badge/licencia-MIT-22C55E)
 
 [Qué es](#qué-es) · [Instalación](#instalación) · [Uso sencillo](#uso-sencillo) · [OpenCode](#en-opencode) · [Referencia](docs/referencia.md)
 
@@ -113,6 +114,6 @@ Vale lo mismo para cualquier programa que acepte una URL base de OpenAI.
 
 <div align="center">
 
-Hecho por [sharith45](https://github.com/sharith45)
+Hecho por [sharith45](https://github.com/sharith45) · Licencia [MIT](LICENSE)
 
 </div>
