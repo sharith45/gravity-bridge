@@ -1,17 +1,32 @@
+<div align="center">
+
 # Gravity Bridge
 
-**Un proxy local que usa Antigravity de Google como motor y habla la API de OpenAI.**
+**Usa los modelos de Antigravity de Google en tus proyectos de IA, como si fuera la API de OpenAI.**
 
-## Para qué sirve
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)
+![API](https://img.shields.io/badge/API-compatible%20con%20OpenAI-412991?logo=openai&logoColor=white)
+![Local](https://img.shields.io/badge/escucha-127.0.0.1-8B5CF6)
 
-Casi todas las herramientas de IA saben hablar con la API de OpenAI. Gravity Bridge pone esa
-API en tu máquina (`http://127.0.0.1:8088/v1`). Detrás contestan los modelos de Antigravity
-(Gemini, Claude y GPT-OSS) con tus cuentas de Google.
+[Qué es](#qué-es) · [Instalación](#instalación) · [Uso sencillo](#uso-sencillo) · [OpenCode](#en-opencode) · [Referencia](docs/referencia.md)
 
-Sirve para cualquier proyecto de IA, para OpenCode o para cualquier programa que acepte una
-URL base de OpenAI. No hay que cambiar el código: solo cambias la dirección.
+</div>
 
-Puedes vincular varias cuentas. Si una se queda sin cuota, el proxy sigue con la siguiente.
+---
+
+## Qué es
+
+Gravity Bridge es un **proxy local**. Arranca en tu máquina una API igual a la de OpenAI y
+contesta con los modelos de **Antigravity** (Gemini, Claude y GPT-OSS) usando tus cuentas de
+Google.
+
+```
+Tu programa  ──►  http://127.0.0.1:8088/v1  ──►  Antigravity (Google)
+```
+
+- **Sin cambiar tu código.** Cualquier cliente de OpenAI sirve: solo cambias la URL.
+- **Con modelo por defecto.** Si no pides ninguno, contesta `gemini-3.8-flash`.
+- **Varias cuentas.** Si una se queda sin cuota, sigue con la siguiente.
 
 ## Instalación
 
@@ -21,22 +36,40 @@ Necesitas Python 3.12 o superior.
 git clone https://github.com/sharith45/gravity-bridge.git
 cd gravity-bridge
 pip install -r requirements.txt
+python proxy.py
 ```
 
-## Ejecución
+Después abre **http://127.0.0.1:8088/vincular** y vincula tu cuenta de Google. Si faltan las
+credenciales OAuth, esa misma página te las pide y las guarda en el `.env`.
+
+> Otro puerto: `python proxy.py --puerto 9000`
+
+## Uso sencillo
+
+Mandas el mensaje a la URL y el proxy contesta con el modelo por defecto. No hace falta clave
+ni modelo.
+
+**Python** (solo `requests`):
+
+```python
+import requests
+
+r = requests.post(
+    "http://127.0.0.1:8088/v1/chat/completions",
+    json={"messages": [{"role": "user", "content": "Hola, ¿quién eres?"}]},
+)
+print(r.json()["choices"][0]["message"]["content"])
+```
+
+**curl:**
 
 ```bash
-python proxy.py                  # arranca en http://127.0.0.1:8088/v1
-python proxy.py --puerto 9000    # en otro puerto
+curl http://127.0.0.1:8088/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"messages": [{"role": "user", "content": "Hola"}]}'
 ```
 
-Abre `http://127.0.0.1:8088/vincular` y vincula tu cuenta de Google. Si faltan las
-credenciales OAuth (`ANTIGRAVITY_CLIENT_ID` y `ANTIGRAVITY_CLIENT_SECRET`), la misma página
-te las pide y las guarda en el `.env`. Hay una plantilla en `.env.ejemplo`.
-
-## Uso
-
-Desde Python, con el cliente de OpenAI (`pip install openai`):
+**Con el paquete oficial de OpenAI** (`pip install openai`), si quieres elegir el modelo:
 
 ```python
 from openai import OpenAI
@@ -49,7 +82,11 @@ respuesta = cliente.chat.completions.create(
 print(respuesta.choices[0].message.content)
 ```
 
-En OpenCode, añade el proveedor a tu `opencode.json`:
+La lista de modelos está en **http://127.0.0.1:8088/v1/models**.
+
+## En OpenCode
+
+Añade el proveedor a tu `opencode.json`:
 
 ```json
 {
@@ -65,11 +102,17 @@ En OpenCode, añade el proveedor a tu `opencode.json`:
 }
 ```
 
-La lista de modelos está en `http://127.0.0.1:8088/v1/models`. Todo lo demás está en la
-[referencia](docs/referencia.md).
+Vale lo mismo para cualquier programa que acepte una URL base de OpenAI.
 
 ## Aviso
 
-No es un proyecto oficial de Google. Usa una API interna que puede cambiar sin aviso, y Google
-puede deshabilitar una cuenta que lo use. Escucha solo en `127.0.0.1`: no lo expongas a
-internet.
+> [!WARNING]
+> No es un proyecto oficial de Google. Usa una API interna que puede cambiar sin aviso, y
+> Google puede deshabilitar una cuenta que lo use. Escucha solo en `127.0.0.1`: no lo
+> expongas a internet.
+
+<div align="center">
+
+Hecho por [sharith45](https://github.com/sharith45)
+
+</div>
