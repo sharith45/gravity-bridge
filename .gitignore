@@ -1,0 +1,13 @@
+# Secretos: el cliente OAuth y los tokens de las cuentas vinculadas.
+.env
+antigravity_tokens.json
+.antigravity_tokens.json.*.tmp
+
+# Estado en tiempo de ejecución (copias de las cuentas quitadas).
+datos/
+
+# Cachés de Python y entornos virtuales.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
